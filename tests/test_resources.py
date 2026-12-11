@@ -143,6 +143,19 @@ def test_39_destination_review_and_usability_come_from_bachs_and_list_envelope_i
     assert len(mock.calls) == 3
 
 
+def test_38b_balance_settings_read_both_maps_and_send_only_what_is_given(mock: Mock) -> None:
+    settings = {"schedule_by_currency": {}, "low_balance_alert_by_currency": {"NGN": {"threshold": "50000.00"}}}
+    sdk = harness(mock, [settings, settings, {"schedule_by_currency": {}}])
+    assert sdk.balance_settings.get().to_dict() == settings
+    assert (mock.calls[0].method, mock.calls[0].url.path) == ("GET", "/v1/balance_settings")
+    sdk.balance_settings.update(low_balance_alert_by_currency={"NGN": {"threshold": "50000.00"}})
+    assert (mock.calls[1].method, mock.calls[1].url.path) == ("POST", "/v1/balance_settings")
+    assert mock.calls[1].body == {"low_balance_alert_by_currency": {"NGN": {"threshold": "50000.00"}}}
+    off = sdk.balance_settings.update(low_balance_alert_by_currency={"NGN": None})
+    assert mock.calls[2].body == {"low_balance_alert_by_currency": {"NGN": None}}
+    assert off.low_balance_alert_by_currency is None
+
+
 def test_40_cross_currency_quote_and_payout_preserve_both_currencies_and_history(mock: Mock) -> None:
     sdk = harness(mock, [quote, payout, payout, {"items": [payout], "total": 1},
                          {**payout, "amount": "100.00", "currency": "NGN", "source_currency": "NGN"}])

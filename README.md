@@ -58,6 +58,7 @@ Create one client at application startup and reuse it, so connections are pooled
 | `subscriptions` | `get`, `list`, `list_all`, `cancel` |
 | `customer_portal` | `create_session(customer_id)` |
 | `balances` | `get` |
+| `balance_settings` | `get`, `update` |
 | `banks` | `list`, `resolve_account` |
 | `payout_destinations` | `create`, `get`, `list`, `list_all` |
 | `payout_quotes` | `create` |
