@@ -255,6 +255,37 @@ def _balances(value: Any) -> bool:
     )
 
 
+def _schedule_entry(value: Any) -> bool:
+    return (
+        record(value)
+        and _strings(
+            value,
+            ["currency", "payout_currency", "interval"],
+            [],
+            ["minimum_amount", "next_run_at", "last_run_at", "last_withdrawal_id", "disabled_reason"],
+        )
+        and _optional(value, "weekly_payout_days", lambda v: v is None or _list_of(_str)(v))
+        and _optional(value, "monthly_payout_days", lambda v: v is None or _list_of(_num)(v))
+        and _optional(value, "anchor_hour_utc", lambda v: v is None or _num(v))
+    )
+
+
+def _alert_entry(value: Any) -> bool:
+    return record(value) and _strings(value, ["threshold"])
+
+
+def _map_of(check: Check) -> Check:
+    return lambda value: record(value) and all(check(item) for item in value.values())
+
+
+def _balance_settings(value: Any) -> bool:
+    return (
+        record(value)
+        and _map_of(_schedule_entry)(value.get("schedule_by_currency"))
+        and _optional(value, "low_balance_alert_by_currency", _map_of(_alert_entry))
+    )
+
+
 def _bank(value: Any) -> bool:
     return record(value) and _strings(value, ["name", "code"])
 
@@ -336,6 +367,7 @@ decode_subscription = _decoder(_subscription, "subscription", t.Subscription)
 decode_subscriptions = _decoder(_subscriptions, "subscription list", t.SubscriptionList)
 decode_portal = _decoder(_portal, "portal session", t.PortalSession)
 decode_balances = _decoder(_balances, "balances", t.Balances)
+decode_balance_settings = _decoder(_balance_settings, "balance settings", t.BalanceSettings)
 decode_banks = _decoder(_banks, "banks", t.BankList)
 decode_resolved_account = _decoder(_resolved_account, "bank account resolution", t.ResolvedBankAccount)
 decode_destination = _decoder(_destination, "payout destination", t.PayoutDestination)

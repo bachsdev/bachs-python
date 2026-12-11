@@ -361,6 +361,29 @@ class Balances(Model):
     pending_settlements_by_day: list[dict[str, Any]] | None
 
 
+class PayoutScheduleInput(TypedDict):
+    interval: Literal["manual", "instant", "daily", "weekly", "monthly"]
+    weekly_payout_days: NotRequired[list[str]]
+    monthly_payout_days: NotRequired[list[int]]
+    anchor_hour_utc: NotRequired[int]
+    payout_currency: NotRequired[str]
+    # A decimal string. A run below this amount is skipped.
+    minimum_amount: NotRequired[str]
+
+
+class LowBalanceAlertInput(TypedDict):
+    # A decimal string above zero, with no more decimal places than the currency allows.
+    threshold: str
+
+
+class BalanceSettings(Model):
+    """Both maps are keyed by currency. ``low_balance_alert_by_currency`` has no entry for a currency with no
+    alert, and is ``None`` when talking to a deployment that does not have alerts yet."""
+
+    schedule_by_currency: dict[str, dict[str, Any]]
+    low_balance_alert_by_currency: dict[str, dict[str, Any]] | None
+
+
 class Bank(Model):
     name: str
     code: str

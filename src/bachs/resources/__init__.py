@@ -1,3 +1,4 @@
+from .balance_settings import AsyncBalanceSettings, BalanceSettings
 from .balances import AsyncBalances, Balances
 from .banks import AsyncBanks, Banks
 from .checkout_sessions import AsyncCheckoutSessions, CheckoutSessions
@@ -10,6 +11,7 @@ from .products import AsyncProducts, Products
 from .subscriptions import AsyncSubscriptions, Subscriptions
 
 __all__ = [
+    "AsyncBalanceSettings",
     "AsyncBalances",
     "AsyncBanks",
     "AsyncCheckoutSessions",
@@ -20,6 +22,7 @@ __all__ = [
     "AsyncPayouts",
     "AsyncProducts",
     "AsyncSubscriptions",
+    "BalanceSettings",
     "Balances",
     "Banks",
     "CheckoutSessions",

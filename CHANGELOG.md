@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `balance_settings.get` and `balance_settings.update` read and change payout schedules and low balance alerts by currency (`GET` and `POST /v1/balance_settings`). A currency left out of an update keeps its value, and `None` for a currency turns its alert off.
+
 ## 2.0.0
 
 The first release under the shared SDK foundations. Code written for 1.x needs changes in two places: how request fields are passed, and how responses are read.

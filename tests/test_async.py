@@ -60,6 +60,10 @@ OPERATIONS: list[tuple[str, Callable[[Any], Any], Any]] = [
     ("customer_portal.create_session", lambda c: c.customer_portal.create_session("cust/x"),
      {"id": "psn_x", "url": "https://portal.example.com/s"}),
     ("balances.get", lambda c: c.balances.get(), {"account_id": "a", "total_balance_usd": "0", "balances": []}),
+    ("balance_settings.get", lambda c: c.balance_settings.get(), {"schedule_by_currency": {}}),
+    ("balance_settings.update",
+     lambda c: c.balance_settings.update(low_balance_alert_by_currency={"NGN": None}),
+     {"schedule_by_currency": {}}),
     ("banks.list", lambda c: c.banks.list(**{"country": "NG"}), {"country": "NG", "banks": []}),
     ("banks.resolve_account", lambda c: c.banks.resolve_account(**{"account_number": "0", "bank_code": "001"}),
      {"resolved": False, "account_name": None, "account_number": None, "message": "no"}),
@@ -82,7 +86,7 @@ OPERATIONS: list[tuple[str, Callable[[Any], Any], Any]] = [
     ("payouts.list_all", lambda c: _first(c.payouts.list_all(limit=1)), {"items": [payout], "total": 1}),
 ]
 WRITES = {name for name, _, _ in OPERATIONS if name.split(".")[1] in {"create", "cancel", "create_session",
-                                                                       "resolve_account"}}
+                                                                       "resolve_account", "update"}}
 
 
 def _first(iterator: Any) -> Any:
@@ -118,7 +122,7 @@ def test_every_method_has_an_async_twin_with_the_same_signature() -> None:
     async_client = AsyncBachs(api_key=KEY)
     names = {name for name, _, _ in OPERATIONS}
     for resource in ("products", "checkout_sessions", "payments", "subscriptions", "customer_portal", "balances",
-                     "banks", "payout_destinations", "payout_quotes", "payouts"):
+                     "balance_settings", "banks", "payout_destinations", "payout_quotes", "payouts"):
         sync_resource, async_resource = getattr(sync_client, resource), getattr(async_client, resource)
         public = [m for m in dir(sync_resource) if not m.startswith("_")]
         assert public == [m for m in dir(async_resource) if not m.startswith("_")]

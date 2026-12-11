@@ -18,6 +18,10 @@ bachs.payouts.create(destination="pd_synthetic", amount="1.00")
 bachs.payouts.create(destination="pd_synthetic", quote_id="pqt_synthetic", reference="ref", metadata=None)
 bachs.payouts.list(limit=10, status_filter="completed")
 bachs.payout_destinations.create(currency="NGN", account_number="0000000000", bank_code="001", label=None)
+bachs.balance_settings.update(low_balance_alert_by_currency={"NGN": {"threshold": "50000.00"}, "USD": None})
+bachs.balance_settings.update(schedule_by_currency={"NGN": {"interval": "weekly", "weekly_payout_days": ["monday"]}})
+# A threshold is a decimal string.
+bachs.balance_settings.update(low_balance_alert_by_currency={"NGN": {"threshold": 50000}})  # type: ignore[dict-item]
 bachs.banks.resolve_account(account_number="0000000000", bank_code="001")
 webhooks.construct_event("{}", {}, "synthetic")
 webhooks.construct_event("{}", Headers(), "synthetic")

@@ -9,6 +9,7 @@ from . import webhooks as _webhooks
 from ._transport import DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT, AsyncTransport, Transport
 from .resources import (
     AsyncBalances,
+    AsyncBalanceSettings,
     AsyncBanks,
     AsyncCheckoutSessions,
     AsyncCustomerPortal,
@@ -19,6 +20,7 @@ from .resources import (
     AsyncProducts,
     AsyncSubscriptions,
     Balances,
+    BalanceSettings,
     Banks,
     CheckoutSessions,
     CustomerPortal,
@@ -71,6 +73,7 @@ class Bachs:
         self.subscriptions = Subscriptions(self._transport)
         self.customer_portal = CustomerPortal(self._transport)
         self.balances = Balances(self._transport)
+        self.balance_settings = BalanceSettings(self._transport)
         self.banks = Banks(self._transport)
         self.payout_destinations = PayoutDestinations(self._transport)
         self.payout_quotes = PayoutQuotes(self._transport)
@@ -128,6 +131,7 @@ class AsyncBachs:
         self.subscriptions = AsyncSubscriptions(self._transport)
         self.customer_portal = AsyncCustomerPortal(self._transport)
         self.balances = AsyncBalances(self._transport)
+        self.balance_settings = AsyncBalanceSettings(self._transport)
         self.banks = AsyncBanks(self._transport)
         self.payout_destinations = AsyncPayoutDestinations(self._transport)
         self.payout_quotes = AsyncPayoutQuotes(self._transport)
